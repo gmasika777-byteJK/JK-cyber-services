@@ -1,0 +1,1026 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>JK Cyber Services | Eldoret's Premier Internet Café</title>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@300;400;600&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #050a0f;
+    --bg2: #080e16;
+    --surface: #0c1520;
+    --border: #0e2a40;
+    --accent: #00d4ff;
+    --accent2: #ff6b00;
+    --accent3: #00ff88;
+    --text: #c8e6f5;
+    --muted: #4a7a99;
+    --glow: 0 0 20px rgba(0,212,255,0.4);
+    --glow2: 0 0 20px rgba(255,107,0,0.4);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 16px;
+    overflow-x: hidden;
+    cursor: default;
+  }
+
+  /* Scanline overlay */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background: repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(0,212,255,0.015) 2px, rgba(0,212,255,0.015) 4px);
+    pointer-events: none;
+    z-index: 9999;
+  }
+
+  /* ─── NAVBAR ─── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 40px;
+    height: 64px;
+    background: rgba(5,10,15,0.92);
+    border-bottom: 1px solid var(--border);
+    backdrop-filter: blur(12px);
+  }
+
+  .nav-logo {
+    font-family: 'Orbitron', monospace;
+    font-weight: 900;
+    font-size: 1.2rem;
+    letter-spacing: 2px;
+    color: var(--accent);
+    text-shadow: var(--glow);
+    text-decoration: none;
+  }
+
+  .nav-logo span { color: var(--accent2); }
+
+  .nav-links {
+    display: flex;
+    gap: 32px;
+    list-style: none;
+  }
+
+  .nav-links a {
+    font-family: 'Rajdhani', sans-serif;
+    font-weight: 600;
+    font-size: 0.85rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--muted);
+    text-decoration: none;
+    transition: color 0.2s;
+    position: relative;
+  }
+
+  .nav-links a::after {
+    content: '';
+    position: absolute;
+    bottom: -4px; left: 0;
+    width: 0; height: 1px;
+    background: var(--accent);
+    transition: width 0.3s;
+  }
+
+  .nav-links a:hover { color: var(--accent); }
+  .nav-links a:hover::after { width: 100%; }
+
+  .nav-cta {
+    font-family: 'Orbitron', monospace;
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--bg);
+    background: var(--accent);
+    padding: 8px 20px;
+    text-decoration: none;
+    clip-path: polygon(8px 0%, 100% 0%, calc(100% - 8px) 100%, 0% 100%);
+    transition: background 0.2s, box-shadow 0.2s;
+  }
+
+  .nav-cta:hover {
+    background: var(--accent2);
+    box-shadow: var(--glow2);
+  }
+
+  /* ─── HERO ─── */
+  #hero {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    position: relative;
+    padding: 80px 40px 40px;
+    overflow: hidden;
+  }
+
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 60% 50% at 70% 50%, rgba(0,60,100,0.35) 0%, transparent 70%),
+      radial-gradient(ellipse 30% 30% at 20% 80%, rgba(255,107,0,0.08) 0%, transparent 60%),
+      linear-gradient(135deg, #050a0f 0%, #070d18 100%);
+  }
+
+  /* Animated grid */
+  .grid-lines {
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(0,212,255,0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0,212,255,0.04) 1px, transparent 1px);
+    background-size: 60px 60px;
+    animation: gridScroll 20s linear infinite;
+    mask-image: linear-gradient(to bottom, transparent 0%, black 20%, black 80%, transparent 100%);
+  }
+
+  @keyframes gridScroll {
+    0% { transform: translateY(0); }
+    100% { transform: translateY(60px); }
+  }
+
+  .hero-content {
+    position: relative;
+    z-index: 2;
+    max-width: 680px;
+  }
+
+  .hero-tag {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 0.75rem;
+    color: var(--accent3);
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .hero-tag::before {
+    content: '';
+    width: 40px; height: 1px;
+    background: var(--accent3);
+  }
+
+  .hero-title {
+    font-family: 'Orbitron', monospace;
+    font-weight: 900;
+    font-size: clamp(2.4rem, 6vw, 4.5rem);
+    line-height: 1.05;
+    letter-spacing: -1px;
+    margin-bottom: 8px;
+  }
+
+  .hero-title .line1 { color: #fff; }
+  .hero-title .line2 {
+    color: var(--accent);
+    text-shadow: 0 0 30px rgba(0,212,255,0.5), 0 0 60px rgba(0,212,255,0.2);
+  }
+
+  .hero-sub {
+    font-size: 1.1rem;
+    font-weight: 300;
+    color: var(--muted);
+    margin: 24px 0 40px;
+    line-height: 1.8;
+    letter-spacing: 0.5px;
+    max-width: 460px;
+  }
+
+  .hero-sub strong { color: var(--text); font-weight: 600; }
+
+  .hero-actions {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+
+  .btn-primary {
+    font-family: 'Orbitron', monospace;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--bg);
+    background: var(--accent);
+    padding: 14px 32px;
+    text-decoration: none;
+    clip-path: polygon(10px 0%, 100% 0%, calc(100% - 10px) 100%, 0% 100%);
+    transition: all 0.25s;
+    display: inline-block;
+  }
+
+  .btn-primary:hover {
+    background: #fff;
+    box-shadow: 0 0 30px rgba(0,212,255,0.6);
+    transform: translateY(-2px);
+  }
+
+  .btn-secondary {
+    font-family: 'Orbitron', monospace;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--accent);
+    background: transparent;
+    border: 1px solid var(--accent);
+    padding: 14px 32px;
+    text-decoration: none;
+    clip-path: polygon(10px 0%, 100% 0%, calc(100% - 10px) 100%, 0% 100%);
+    transition: all 0.25s;
+    display: inline-block;
+  }
+
+  .btn-secondary:hover {
+    background: rgba(0,212,255,0.1);
+    box-shadow: var(--glow);
+    transform: translateY(-2px);
+  }
+
+  /* Status bar */
+  .hero-status {
+    position: absolute;
+    bottom: 40px;
+    left: 40px;
+    right: 40px;
+    display: flex;
+    gap: 40px;
+    z-index: 2;
+    flex-wrap: wrap;
+  }
+
+  .status-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .status-dot {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    background: var(--accent3);
+    box-shadow: 0 0 10px var(--accent3);
+    animation: pulse 2s ease-in-out infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.5; transform: scale(0.8); }
+  }
+
+  .status-dot.orange { background: var(--accent2); box-shadow: 0 0 10px var(--accent2); }
+
+  .status-text {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 0.72rem;
+    color: var(--muted);
+    letter-spacing: 1px;
+  }
+
+  .status-text strong { color: var(--text); }
+
+  /* ─── SECTION COMMON ─── */
+  section { padding: 80px 40px; }
+
+  .section-label {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 0.7rem;
+    color: var(--accent2);
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .section-label::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+  }
+
+  .section-title {
+    font-family: 'Orbitron', monospace;
+    font-weight: 900;
+    font-size: clamp(1.6rem, 3vw, 2.4rem);
+    color: #fff;
+    margin-bottom: 48px;
+    letter-spacing: -0.5px;
+  }
+
+  /* ─── SERVICES ─── */
+  #services {
+    background: var(--bg2);
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 2px;
+  }
+
+  .service-card {
+    background: var(--surface);
+    padding: 36px 32px;
+    border: 1px solid var(--border);
+    position: relative;
+    overflow: hidden;
+    transition: border-color 0.3s, transform 0.3s;
+    cursor: default;
+  }
+
+  .service-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 3px;
+    height: 0;
+    background: var(--accent);
+    transition: height 0.4s ease;
+  }
+
+  .service-card:hover { border-color: var(--accent); transform: translateY(-4px); }
+  .service-card:hover::before { height: 100%; }
+
+  .service-card:nth-child(2)::before { background: var(--accent2); }
+  .service-card:nth-child(2):hover { border-color: var(--accent2); }
+  .service-card:nth-child(3)::before { background: var(--accent3); }
+  .service-card:nth-child(3):hover { border-color: var(--accent3); }
+
+  .service-icon {
+    font-size: 2rem;
+    margin-bottom: 20px;
+    display: block;
+  }
+
+  .service-name {
+    font-family: 'Orbitron', monospace;
+    font-weight: 700;
+    font-size: 0.9rem;
+    letter-spacing: 1px;
+    color: #fff;
+    margin-bottom: 12px;
+  }
+
+  .service-desc {
+    font-size: 0.95rem;
+    color: var(--muted);
+    line-height: 1.7;
+    font-weight: 300;
+  }
+
+  .service-price {
+    margin-top: 20px;
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 0.85rem;
+    color: var(--accent3);
+  }
+
+  /* ─── HOURS & INFO ─── */
+  #info {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0;
+  }
+
+  @media (max-width: 800px) {
+    #info { grid-template-columns: 1fr; }
+  }
+
+  .info-panel {
+    padding: 80px 40px;
+    border: 1px solid var(--border);
+  }
+
+  .info-panel:first-child { border-right: none; }
+
+  .hours-list { list-style: none; }
+
+  .hours-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 14px 0;
+    border-bottom: 1px solid var(--border);
+    font-size: 0.95rem;
+  }
+
+  .hours-row:last-child { border-bottom: none; }
+
+  .day { color: var(--muted); font-weight: 600; letter-spacing: 1px; font-size: 0.82rem; text-transform: uppercase; }
+  .time { font-family: 'Share Tech Mono', monospace; color: var(--accent3); font-size: 0.85rem; }
+  .time.closed { color: #ff4060; }
+
+  .open-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(0,255,136,0.08);
+    border: 1px solid rgba(0,255,136,0.3);
+    padding: 6px 14px;
+    margin-bottom: 32px;
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 0.72rem;
+    letter-spacing: 2px;
+    color: var(--accent3);
+  }
+
+  .location-block { margin-top: 24px; }
+
+  .loc-line {
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+    padding: 16px 0;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .loc-line:last-child { border-bottom: none; }
+
+  .loc-icon { font-size: 1.1rem; flex-shrink: 0; margin-top: 2px; }
+
+  .loc-info { font-size: 0.95rem; line-height: 1.6; }
+  .loc-label {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 0.68rem;
+    color: var(--muted);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    display: block;
+    margin-bottom: 4px;
+  }
+  .loc-val { color: var(--text); font-weight: 600; }
+  .loc-val a { color: var(--accent); text-decoration: none; }
+  .loc-val a:hover { text-decoration: underline; }
+
+  /* ─── FEATURES ─── */
+  #features { background: var(--bg2); }
+
+  .features-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 24px;
+    margin-top: 0;
+  }
+
+  .feature-item {
+    padding: 28px 24px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    text-align: center;
+    transition: border-color 0.3s;
+  }
+
+  .feature-item:hover { border-color: var(--accent); }
+
+  .feat-icon { font-size: 1.8rem; margin-bottom: 14px; display: block; }
+  .feat-title {
+    font-family: 'Orbitron', monospace;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    color: #fff;
+    margin-bottom: 8px;
+    text-transform: uppercase;
+  }
+  .feat-desc { font-size: 0.9rem; color: var(--muted); line-height: 1.6; }
+
+  /* ─── CTA SECTION ─── */
+  #cta {
+    text-align: center;
+    padding: 100px 40px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  #cta::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse 70% 60% at 50% 50%, rgba(0,60,100,0.4) 0%, transparent 70%);
+  }
+
+  #cta .section-title { margin-bottom: 16px; }
+
+  .cta-sub {
+    font-size: 1rem;
+    color: var(--muted);
+    max-width: 480px;
+    margin: 0 auto 40px;
+    line-height: 1.8;
+  }
+
+  .cta-actions {
+    display: flex;
+    gap: 16px;
+    justify-content: center;
+    flex-wrap: wrap;
+    position: relative;
+  }
+
+  /* ─── FOOTER ─── */
+  footer {
+    background: #030609;
+    border-top: 1px solid var(--border);
+    padding: 48px 40px 32px;
+  }
+
+  .footer-top {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr 1fr;
+    gap: 48px;
+    margin-bottom: 48px;
+  }
+
+  @media (max-width: 700px) {
+    .footer-top { grid-template-columns: 1fr; }
+  }
+
+  .footer-brand-name {
+    font-family: 'Orbitron', monospace;
+    font-weight: 900;
+    font-size: 1.1rem;
+    color: var(--accent);
+    text-shadow: var(--glow);
+    margin-bottom: 12px;
+  }
+
+  .footer-brand-name span { color: var(--accent2); }
+
+  .footer-desc {
+    font-size: 0.9rem;
+    color: var(--muted);
+    line-height: 1.8;
+    margin-bottom: 20px;
+  }
+
+  .footer-heading {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 0.68rem;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 20px;
+  }
+
+  .footer-links { list-style: none; }
+  .footer-links li { margin-bottom: 10px; }
+  .footer-links a {
+    font-size: 0.9rem;
+    color: var(--muted);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+  .footer-links a:hover { color: var(--accent); }
+
+  .footer-contact-item {
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+    margin-bottom: 12px;
+    font-size: 0.9rem;
+    color: var(--muted);
+  }
+
+  .footer-contact-item a { color: var(--muted); text-decoration: none; }
+  .footer-contact-item a:hover { color: var(--accent); }
+
+  .footer-bottom {
+    border-top: 1px solid var(--border);
+    padding-top: 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .footer-copy {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 0.7rem;
+    color: var(--muted);
+    letter-spacing: 1px;
+  }
+
+  .footer-copy span { color: var(--accent); }
+
+  /* Social icons */
+  .social-row { display: flex; gap: 12px; }
+
+  .social-btn {
+    width: 36px; height: 36px;
+    border: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.9rem;
+    color: var(--muted);
+    text-decoration: none;
+    transition: border-color 0.2s, color 0.2s, box-shadow 0.2s;
+  }
+
+  .social-btn:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+    box-shadow: var(--glow);
+  }
+
+  /* ─── MOBILE ─── */
+  @media (max-width: 640px) {
+    nav { padding: 0 20px; }
+    .nav-links { display: none; }
+    section, #hero { padding: 60px 20px; }
+    .hero-status { left: 20px; right: 20px; }
+    .info-panel { padding: 60px 20px; }
+    footer { padding: 40px 20px 24px; }
+  }
+
+  /* ─── ANIMATIONS ─── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .hero-tag { animation: fadeUp 0.6s ease 0.2s both; }
+  .hero-title { animation: fadeUp 0.6s ease 0.35s both; }
+  .hero-sub { animation: fadeUp 0.6s ease 0.5s both; }
+  .hero-actions { animation: fadeUp 0.6s ease 0.65s both; }
+  .hero-status { animation: fadeUp 0.6s ease 0.8s both; }
+
+  /* Ticker */
+  .ticker-bar {
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    overflow: hidden;
+    height: 36px;
+    display: flex;
+    align-items: center;
+  }
+
+  .ticker-track {
+    display: flex;
+    gap: 80px;
+    animation: ticker 25s linear infinite;
+    white-space: nowrap;
+  }
+
+  @keyframes ticker {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+
+  .ticker-item {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 0.72rem;
+    letter-spacing: 2px;
+    color: var(--muted);
+  }
+
+  .ticker-item .t-accent { color: var(--accent); }
+  .ticker-item .t-orange { color: var(--accent2); }
+</style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav>
+  <a href="#" class="nav-logo"><span>JK</span> Cyber Services</a>
+  <ul class="nav-links">
+    <li><a href="#services">Services</a></li>
+    <li><a href="#features">Features</a></li>
+    <li><a href="#info">Hours</a></li>
+    <li><a href="#info">Location</a></li>
+    <li><a href="#cta">Contact</a></li>
+  </ul>
+  <a href="tel:+254797221482" class="nav-cta">Call Now</a>
+</nav>
+
+<!-- TICKER -->
+<div class="ticker-bar" style="margin-top:64px">
+  <div class="ticker-track">
+    <span class="ticker-item">⚡ <span class="t-accent">HIGH-SPEED INTERNET</span> — Ksh 30/hr</span>
+    <span class="ticker-item">🖨️ <span class="t-orange">PRINTING & SCANNING</span> available</span>
+    <span class="ticker-item">📍 <span class="t-accent">ELDORET, KENYA</span></span>
+    <span class="ticker-item">🟢 <span class="t-accent">OPEN</span> Mon–Fri & Sun | Closed Sat</span>
+    <span class="ticker-item">💻 <span class="t-orange">GAMING STATIONS</span> ready</span>
+    <span class="ticker-item">🔐 M-PESA & MPESA SERVICES</span>
+    <span class="ticker-item">⚡ <span class="t-accent">HIGH-SPEED INTERNET</span> — Ksh 30/hr</span>
+    <span class="ticker-item">🖨️ <span class="t-orange">PRINTING & SCANNING</span> available</span>
+    <span class="ticker-item">📍 <span class="t-accent">ELDORET, KENYA</span></span>
+    <span class="ticker-item">🟢 <span class="t-accent">OPEN</span> Mon–Fri & Sun | Closed Sat</span>
+    <span class="ticker-item">💻 <span class="t-orange">GAMING STATIONS</span> ready</span>
+    <span class="ticker-item">🔐 M-PESA & MPESA SERVICES</span>
+  </div>
+</div>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="grid-lines"></div>
+
+  <div class="hero-content">
+    <div class="hero-tag">Eldoret's Premier Cyber Café</div>
+    <h1 class="hero-title">
+      <div class="line1">CONNECT.</div>
+      <div class="line1">CREATE.</div>
+      <div class="line2">JK CYBER SERVICES.</div>
+    </h1>
+    <p class="hero-sub">
+      Fast internet. <strong>Professional services.</strong> A space to browse, print, game, and get things done — right here in <strong>Eldoret, Kenya</strong>. Open every day of the week.
+    </p>
+    <div class="hero-actions">
+      <a href="#services" class="btn-primary">View Services</a>
+      <a href="#info" class="btn-secondary">Find Us</a>
+    </div>
+  </div>
+
+  <div class="hero-status">
+    <div class="status-item">
+      <div class="status-dot"></div>
+      <div class="status-text"><strong>OPEN NOW</strong> — Mon–Fri & Sun, Closed Sat</div>
+    </div>
+    <div class="status-item">
+      <div class="status-dot orange"></div>
+      <div class="status-text"><strong>ELDORET</strong>, Uasin Gishu County</div>
+    </div>
+    <div class="status-item">
+      <div class="status-dot"></div>
+      <div class="status-text"><strong>HIGH-SPEED</strong> Fiber Internet</div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="section-label">What We Offer</div>
+  <h2 class="section-title">Our Services</h2>
+  <div class="services-grid">
+
+    <div class="service-card">
+      <span class="service-icon">🌐</span>
+      <div class="service-name">Internet Browsing</div>
+      <p class="service-desc">High-speed fiber internet for browsing, research, emails, social media, video streaming, and more. Fast. Reliable. Affordable.</p>
+      <div class="service-price">From Ksh 30 / hour</div>
+    </div>
+
+    <div class="service-card">
+      <span class="service-icon">🖨️</span>
+      <div class="service-name">Print & Scan</div>
+      <p class="service-desc">Black & white and colour printing. Scanning to USB or email. Photocopying and document binding for students, businesses, and individuals.</p>
+      <div class="service-price">B&W from Ksh 5/page</div>
+    </div>
+
+    <div class="service-card">
+      <span class="service-icon">🎮</span>
+      <div class="service-name">Gaming Stations</div>
+      <p class="service-desc">Dedicated gaming PCs with popular titles. Compete with friends, unwind after school, or enjoy solo gameplay in a comfortable setup.</p>
+      <div class="service-price">From Ksh 50 / hour</div>
+    </div>
+
+    <div class="service-card">
+      <span class="service-icon">📄</span>
+      <div class="service-name">Typing & CV Writing</div>
+      <p class="service-desc">Professional document typing, CV and cover letter preparation, academic assignments, and business letters done quickly and accurately.</p>
+      <div class="service-price">From Ksh 20 / page</div>
+    </div>
+
+    <div class="service-card">
+      <span class="service-icon">📱</span>
+      <div class="service-name">M-PESA & e-Citizen</div>
+      <p class="service-desc">Assistance with M-PESA transactions, eCitizen applications, NTSA services, KRA PIN registration, HELB applications, and government portals.</p>
+      <div class="service-price">Ask for current rates</div>
+    </div>
+
+    <div class="service-card">
+      <span class="service-icon">☁️</span>
+      <div class="service-name">Cloud & File Services</div>
+      <p class="service-desc">USB printing, file transfer, data burning to CD/DVD, Google Drive & Dropbox access, email attachments, and online form submission help.</p>
+      <div class="service-price">From Ksh 20</div>
+    </div>
+
+    <div class="service-card">
+      <span class="service-icon">🎨</span>
+      <div class="service-name">Graphic Designing</div>
+      <p class="service-desc">Professional graphic design for logos, posters, flyers, banners, business cards, social media graphics, and branding materials. Fast turnaround, print-ready files.</p>
+      <div class="service-price">From Ksh 200</div>
+    </div>
+
+  </div>
+</section>
+
+<!-- FEATURES -->
+<section id="features">
+  <div class="section-label">Why Choose Us</div>
+  <h2 class="section-title">Why JK Cyber Services?</h2>
+  <div class="features-grid">
+
+    <div class="feature-item">
+      <span class="feat-icon">⚡</span>
+      <div class="feat-title">Fast Fiber Internet</div>
+      <p class="feat-desc">Dedicated high-speed connection — no buffering, no lag.</p>
+    </div>
+
+    <div class="feature-item">
+      <span class="feat-icon">🔒</span>
+      <div class="feat-title">Secure & Private</div>
+      <p class="feat-desc">Your data, your business. Secure browsing sessions every time.</p>
+    </div>
+
+    <div class="feature-item">
+      <span class="feat-icon">🕖</span>
+      <div class="feat-title">Open 7 Days</div>
+      <p class="feat-desc">Every day from 7AM to 10PM — weekdays, weekends, holidays.</p>
+    </div>
+
+    <div class="feature-item">
+      <span class="feat-icon">💰</span>
+      <div class="feat-title">Affordable Rates</div>
+      <p class="feat-desc">Student-friendly pricing and bulk-time bundles available.</p>
+    </div>
+
+    <div class="feature-item">
+      <span class="feat-icon">🖥️</span>
+      <div class="feat-title">Modern PCs</div>
+      <p class="feat-desc">Well-maintained computers with updated software and antivirus.</p>
+    </div>
+
+    <div class="feature-item">
+      <span class="feat-icon">🙋</span>
+      <div class="feat-title">Friendly Staff</div>
+      <p class="feat-desc">Knowledgeable team always ready to assist with any task.</p>
+    </div>
+
+  </div>
+</section>
+
+<!-- INFO: HOURS & LOCATION -->
+<div id="info" style="display:grid; grid-template-columns: 1fr 1fr; border-top: 1px solid var(--border);" class="info-wrap">
+
+  <div class="info-panel">
+    <div class="section-label">Operating Hours</div>
+    <h2 class="section-title">We're Open Daily</h2>
+
+    <div class="open-badge">
+      <span class="status-dot" style="width:6px;height:6px;"></span>
+      Currently Open — Mon–Fri & Sun (Closed Sat)
+    </div>
+
+    <ul class="hours-list">
+      <li class="hours-row">
+        <span class="day">Monday</span>
+        <span class="time">7:00 AM – 10:00 PM</span>
+      </li>
+      <li class="hours-row">
+        <span class="day">Tuesday</span>
+        <span class="time">7:00 AM – 10:00 PM</span>
+      </li>
+      <li class="hours-row">
+        <span class="day">Wednesday</span>
+        <span class="time">7:00 AM – 10:00 PM</span>
+      </li>
+      <li class="hours-row">
+        <span class="day">Thursday</span>
+        <span class="time">7:00 AM – 10:00 PM</span>
+      </li>
+      <li class="hours-row">
+        <span class="day">Friday</span>
+        <span class="time">7:00 AM – 10:00 PM</span>
+      </li>
+      <li class="hours-row">
+        <span class="day">Saturday</span>
+        <span class="time closed">Closed</span>
+      </li>
+      <li class="hours-row">
+        <span class="day">Sunday</span>
+        <span class="time">8:00 AM – 9:00 PM</span>
+      </li>
+    </ul>
+  </div>
+
+  <div class="info-panel" style="border-left: 1px solid var(--border);">
+    <div class="section-label">Find Us</div>
+    <h2 class="section-title">Location & Contact</h2>
+
+    <div class="location-block">
+      <div class="loc-line">
+        <span class="loc-icon">📍</span>
+        <div class="loc-info">
+          <span class="loc-label">Address</span>
+          <span class="loc-val">Eldoret Town, Uasin Gishu County, Kenya</span>
+        </div>
+      </div>
+      <div class="loc-line">
+        <span class="loc-icon">📞</span>
+        <div class="loc-info">
+          <span class="loc-label">Phone</span>
+          <span class="loc-val"><a href="tel:+254797221482">+254 700 000 000</a></span>
+        </div>
+      </div>
+      <div class="loc-line">
+        <span class="loc-icon">📧</span>
+        <div class="loc-info">
+          <span class="loc-label">Email</span>
+          <span class="loc-val"><a href="mailto:geofreykidevey@gmail.com">geofreykidevey@gmail.com</a></span>
+        </div>
+      </div>
+      <div class="loc-line">
+        <span class="loc-icon">💬</span>
+        <div class="loc-info">
+          <span class="loc-label">WhatsApp</span>
+          <span class="loc-val"><a href="https://wa.me/254797221482">Chat with us on WhatsApp</a></span>
+        </div>
+      </div>
+      <div class="loc-line">
+        <span class="loc-icon">📘</span>
+        <div class="loc-info">
+          <span class="loc-label">Facebook</span>
+          <span class="loc-val"><a href="#">JK Cyber Services – Eldoret</a></span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<style>
+@media (max-width: 800px) {
+  .info-wrap { grid-template-columns: 1fr !important; }
+  .info-wrap .info-panel { border-left: none !important; }
+}
+</style>
+
+<!-- CTA -->
+<section id="cta">
+  <div class="section-label" style="justify-content:center;">Get Connected</div>
+  <h2 class="section-title">Come In & Get Things Done</h2>
+  <p class="cta-sub">Whether it's printing a CV, applying online, gaming, or just browsing — JK Cyber Services in Eldoret has you covered, every single day.</p>
+  <div class="cta-actions">
+    <a href="https://wa.me/254797221482" class="btn-primary">WhatsApp Us</a>
+    <a href="tel:+254797221482" class="btn-secondary">Call Now</a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-top">
+    <div>
+      <div class="footer-brand-name"><span>JK</span> Cyber Services</div>
+      <p class="footer-desc">Eldoret's trusted cyber café for fast internet, printing, gaming, and professional services — open daily, priced fairly.</p>
+      <div class="social-row">
+        <a href="#" class="social-btn" title="Facebook">f</a>
+        <a href="https://wa.me/254797221482" class="social-btn" title="WhatsApp">W</a>
+        <a href="#" class="social-btn" title="Instagram">ig</a>
+      </div>
+    </div>
+    <div>
+      <div class="footer-heading">Quick Links</div>
+      <ul class="footer-links">
+        <li><a href="#services">Internet Browsing</a></li>
+        <li><a href="#services">Print & Scan</a></li>
+        <li><a href="#services">Gaming Stations</a></li>
+        <li><a href="#services">Typing & CV Writing</a></li>
+        <li><a href="#services">M-PESA Services</a></li>
+        <li><a href="#services">Graphic Designing</a></li>
+        <li><a href="#info">Operating Hours</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-heading">Contact</div>
+      <div class="footer-contact-item">📍 Eldoret Town, Kenya</div>
+      <div class="footer-contact-item">📞 <a href="tel:+254797221482">0797 221 482</a></div>
+      <div class="footer-contact-item">📧 <a href="mailto:geofreykidevey@gmail.com">geofreykidevey@gmail.com</a></div>
+      <div class="footer-contact-item">🕖 Mon–Fri: 7 AM – 10 PM</div>
+      <div class="footer-contact-item">🕗 Sun: 8 AM – 9 PM</div>
+      <div class="footer-contact-item" style="color:#ff4060;">🚫 Saturday: Closed</div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div class="footer-copy">© 2026 <span>JK Cyber Services</span> · Eldoret, Kenya · All rights reserved.</div>
+    <div class="footer-copy">Built with ❤️ for Eldoret</div>
+  </div>
+</footer>
+
+</body>
+</html>
